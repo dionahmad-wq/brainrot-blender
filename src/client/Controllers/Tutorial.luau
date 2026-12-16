@@ -105,7 +105,7 @@ local function update()
 		arrow.Position = UDim2.new(0, 100 + bob, 0.35, 40)
 	elseif step == "walk" then
 		label.Text = ClientState.text("tut.walk")
-		label.Position = UDim2.new(0.5, 0, 0.62, 0)
+		label.Position = UDim2.fromScale(0.5, 0.62)
 		label.AnchorPoint = Vector2.new(0.5, 0.5)
 		arrow.Visible = false
 	elseif step == "mix" then
@@ -122,7 +122,7 @@ local function update()
 		arrow.Position = UDim2.new(0.5, -25, 0, 70 + bob)
 	elseif step == "buy" then
 		label.Text = ClientState.text("tut.buy")
-		label.Position = UDim2.new(0.5, 0, 0.62, 0)
+		label.Position = UDim2.fromScale(0.5, 0.62)
 		label.AnchorPoint = Vector2.new(0.5, 0.5)
 		arrow.Visible = false
 		local c = Config.Conveyor

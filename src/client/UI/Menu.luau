@@ -186,7 +186,7 @@ local function openDaily()
 	local nextDay = Rewards.nextDay(lastDaily, streak, os.time())
 	Panels.open("daily", ClientState.text("daily.title"), function(content)
 		local row = Ui.new("Frame", {
-			Size = UDim2.new(1, 0, 0.6, 0),
+			Size = UDim2.fromScale(1, 0.6),
 			BackgroundTransparency = 1,
 			ZIndex = 43,
 			Parent = content,
@@ -328,7 +328,7 @@ function Menu.init(gui: ScreenGui)
 	makeButton(gui, "settings", "⚙", 4, Color3.fromRGB(130, 130, 160), openSettings)
 	dailyDot = Ui.new("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.new(0, 4, 0, 4),
+		Position = UDim2.fromOffset(4, 4),
 		Size = UDim2.fromOffset(20, 20),
 		BackgroundColor3 = Theme.Colors.Bad,
 		Visible = false,

@@ -56,7 +56,7 @@ function Panels.open(name: string, title: string, build: (content: Frame) -> (),
 	local panel = Ui.new("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.new(0.94, 0, 0.86, 0),
+		Size = UDim2.fromScale(0.94, 0.86),
 		BackgroundColor3 = Color3.fromRGB(60, 40, 120),
 		Active = true,
 		ZIndex = 41,
