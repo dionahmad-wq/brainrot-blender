@@ -9,6 +9,7 @@ export type CreatureRecord = {
 	mutation: string?,
 	slot: number?,
 	createdAt: number,
+	stolenFrom: number?, -- UserId des frueheren Besitzers (nur Info)
 }
 
 export type PlayerData = {

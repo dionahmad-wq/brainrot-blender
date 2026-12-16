@@ -28,6 +28,7 @@ type Entry = {
 	rarityLabel: TextLabel,
 	incomeLabel: TextLabel,
 	prompt: ProximityPrompt?,
+	stealPrompt: ProximityPrompt?,
 }
 
 local WOBBLE_DISTANCE = 110
@@ -64,8 +65,37 @@ local function updateTexts(entry: Entry)
 			prompt.ObjectText = "$" .. Format.short(Creatures.sellValue(kind, rarity, m))
 		end
 		-- Verkaufen nur bei eigenen Wesen anzeigen (der Server prueft das sowieso)
-		prompt.Enabled = isMine(model)
+		prompt.Enabled = isMine(model) and not model:GetAttribute("Carried")
 	end
+	if entry.stealPrompt then
+		entry.stealPrompt.ActionText = ClientState.text("creature.steal")
+		entry.stealPrompt.ObjectText = ""
+	end
+end
+
+-- Darf ich dieses Wesen gerade klauen? (nur Anzeige, der Server prueft selbst)
+local function canSteal(model: Model): boolean
+	if isMine(model) or model:GetAttribute("Carried") then
+		return false
+	end
+	local ownerId = model:GetAttribute("OwnerUserId")
+	local owner = if type(ownerId) == "number" then Players:GetPlayerByUserId(ownerId) else nil
+	if not owner then
+		return false
+	end
+	local t = Workspace:GetServerTimeNow()
+	local protectedUntil = owner:GetAttribute("ProtectedUntil")
+	if type(protectedUntil) == "number" and protectedUntil > t then
+		return false
+	end
+	local baseIndex = owner:GetAttribute("BaseIndex")
+	local bases = Workspace:FindFirstChild("Bases")
+	local base = if bases and type(baseIndex) == "number" then bases:FindFirstChild("Base" .. baseIndex) else nil
+	local shieldUntil = base and base:GetAttribute("ShieldUntil")
+	if type(shieldUntil) == "number" and shieldUntil > t then
+		return false
+	end
+	return true
 end
 
 local function addEntry(model: Model)
@@ -124,7 +154,8 @@ local function addEntry(model: Model)
 		tag = tag,
 		rarityLabel = rarityLabel,
 		incomeLabel = incomeLabel,
-		prompt = root:FindFirstChildOfClass("ProximityPrompt"),
+		prompt = root:FindFirstChild("SellPrompt") :: ProximityPrompt?,
+		stealPrompt = root:FindFirstChild("StealPrompt") :: ProximityPrompt?,
 	}
 	entries[model] = entry
 	updateTexts(entry)
@@ -198,6 +229,21 @@ function CreatureView.init()
 	ClientState.LanguageChanged:Connect(function()
 		for _, entry in entries do
 			updateTexts(entry)
+		end
+	end)
+
+	-- Klau-/Verkaufen-Knoepfe regelmaessig aktualisieren (Schild, Schutz, Tragen)
+	task.spawn(function()
+		while true do
+			task.wait(0.5)
+			for model, entry in entries do
+				if entry.stealPrompt then
+					entry.stealPrompt.Enabled = canSteal(model)
+				end
+				if entry.prompt then
+					entry.prompt.Enabled = isMine(model) and not model:GetAttribute("Carried")
+				end
+			end
 		end
 	end)
 

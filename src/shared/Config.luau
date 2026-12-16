@@ -142,6 +142,36 @@ Config.Economy = {
 	RebirthBonus = 0.5, -- +50 % Einnahmen pro Rebirth (Etappe e)
 }
 
+-- Speichern
+Config.Save = {
+	StoreName = "PlayerData_v1",
+	KeyPrefix = "u_",
+	AutosaveInterval = 60, -- Sekunden
+	LockTimeout = 300, -- nach so vielen Sekunden ohne Erneuerung gilt ein Lock als verwaist
+	LoadAttempts = 6,
+	SaveAttempts = 4,
+}
+
+-- Klauen
+Config.Steal = {
+	StartDistance = 11, -- so nah muss der Dieb am Wesen sein
+	PromptHold = 1.2, -- Sekunden gedrueckt halten
+	CarrySpeed = 9, -- Laufgeschwindigkeit beim Tragen (normal 16)
+	NormalSpeed = 16,
+	Cooldown = 8, -- Sekunden zwischen zwei Klau-Versuchen
+	MaxCarryTime = 75, -- danach faellt das Wesen automatisch zurueck
+	SqueakRange = 26, -- so nah muss der Besitzer am Dieb sein
+	SqueakCooldown = 1.2,
+	StunTime = 2, -- so lange steht der Dieb nach der Quietsche-Gurke still
+	NewbieProtection = 300, -- Sekunden Spielzeit, in denen man nicht beklaut werden kann
+}
+
+-- Basis-Schutzschild
+Config.Shield = {
+	Duration = 60,
+	Cooldown = 180, -- Wartezeit nach Ende des Schilds
+}
+
 Config.Remote = {
 	-- allgemeine Bremse gegen Spam: maximal so viele Anfragen pro Sekunde und Remote
 	MaxRequestsPerSecond = 8,

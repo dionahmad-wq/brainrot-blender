@@ -80,6 +80,28 @@ Lang.Strings = {
 		["error.mixerFar"] = "Go to the mixer!",
 		["error.mixing"] = "The mixer is still busy!",
 		["error.noBase"] = "You have no base!",
+
+		-- Speichern
+		["save.locked"] = "Your save is still open on another server. Please rejoin in a minute.",
+		["save.offline"] = "Saving is not available right now. Progress will NOT be saved!",
+
+		-- Klauen und Schild
+		["creature.steal"] = "Steal",
+		["steal.ownerStart"] = "{other} is stealing your {name}!",
+		["steal.ownerDone"] = "{other} stole your {name}!",
+		["steal.ownerSaved"] = "You saved {name}!",
+		["steal.thiefStart"] = "Bring it to your base!",
+		["steal.thiefDone"] = "You stole {name}!",
+		["steal.thiefSqueaked"] = "SQUEAK! You dropped it!",
+		["steal.failed"] = "{name} ran back home!",
+		["steal.squeak"] = "SQUEAK!",
+		["hud.shield"] = "SHIELD",
+		["hud.protected"] = "Newbie shield {time}",
+		["shield.on"] = "Shield is up for 60 seconds!",
+		["error.protected"] = "This player is still new and protected!",
+		["error.shield"] = "This base has a shield!",
+		["error.shieldCooldown"] = "Shield is recharging!",
+		["error.saveOff"] = "Stealing is off right now!",
 	},
 	de = {
 		["hud.coins"] = "Münzen",
@@ -143,6 +165,26 @@ Lang.Strings = {
 		["error.mixerFar"] = "Geh zum Mixer!",
 		["error.mixing"] = "Der Mixer ist noch beschäftigt!",
 		["error.noBase"] = "Du hast keine Basis!",
+
+		["save.locked"] = "Dein Spielstand ist noch auf einem anderen Server offen. Bitte gleich nochmal beitreten.",
+		["save.offline"] = "Speichern geht gerade nicht. Dein Fortschritt wird NICHT gespeichert!",
+
+		["creature.steal"] = "Klauen",
+		["steal.ownerStart"] = "{other} klaut dein {name}!",
+		["steal.ownerDone"] = "{other} hat dein {name} geklaut!",
+		["steal.ownerSaved"] = "Du hast {name} gerettet!",
+		["steal.thiefStart"] = "Bring es in deine Basis!",
+		["steal.thiefDone"] = "Du hast {name} geklaut!",
+		["steal.thiefSqueaked"] = "QUIETSCH! Fallen gelassen!",
+		["steal.failed"] = "{name} ist nach Hause gerannt!",
+		["steal.squeak"] = "QUIETSCH!",
+		["hud.shield"] = "SCHILD",
+		["hud.protected"] = "Neulings-Schutz {time}",
+		["shield.on"] = "Schild ist 60 Sekunden an!",
+		["error.protected"] = "Dieser Spieler ist neu und geschützt!",
+		["error.shield"] = "Diese Basis hat ein Schild!",
+		["error.shieldCooldown"] = "Schild lädt noch!",
+		["error.saveOff"] = "Klauen geht gerade nicht!",
 	},
 } :: { [string]: { [string]: string } }
 

@@ -198,6 +198,39 @@ function Creatures.slotCount(slotsBought: number, hasSlotPass: boolean): number
 	return count
 end
 
+-- Repariert Stellplaetze nach dem Laden: doppelte oder ungueltige Plaetze bekommen einen freien Platz,
+-- wenn keiner frei ist, slot = nil (das Wesen bleibt im Spielstand und kommt zurueck, sobald Platz ist).
+function Creatures.sanitizeSlots(creatures: { [string]: any }, slotCount: number)
+	local used: { [number]: boolean } = {}
+	local homeless = {}
+	-- Schluessel sortieren, damit das Ergebnis immer gleich ist
+	local uids = {}
+	for uid in creatures do
+		table.insert(uids, uid)
+	end
+	table.sort(uids)
+	for _, uid in uids do
+		local record = creatures[uid]
+		local slot = record.slot
+		if type(slot) == "number" and slot >= 1 and slot <= slotCount and slot % 1 == 0 and not used[slot] then
+			used[slot] = true
+		else
+			record.slot = nil
+			table.insert(homeless, record)
+		end
+	end
+	local nextSlot = 1
+	for _, record in homeless do
+		while nextSlot <= slotCount and used[nextSlot] do
+			nextSlot += 1
+		end
+		if nextSlot <= slotCount then
+			record.slot = nextSlot
+			used[nextSlot] = true
+		end
+	end
+end
+
 -- Erster freier Platz (1..slotCount) oder nil. `creatures` ist die Tabelle aus dem Spielstand.
 function Creatures.freeSlot(creatures: { [string]: any }, slotCount: number): number?
 	local used: { [number]: boolean } = {}

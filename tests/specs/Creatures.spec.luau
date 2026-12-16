@@ -104,6 +104,29 @@ return function(t)
 		print("        " .. table.concat(list, ", "))
 	end)
 
+	t.test("Stellplaetze reparieren: doppelt, ungueltig, zu viele", function()
+		local creatures = {
+			a = { slot = 1 },
+			b = { slot = 1 },
+			c = { slot = 99 },
+			d = { slot = 2.5 },
+			e = {},
+		}
+		Creatures.sanitizeSlots(creatures, 4)
+		local seen = {}
+		local placed = 0
+		for _, record in creatures do
+			if record.slot then
+				t.truthy(not seen[record.slot], "Platz doppelt")
+				t.truthy(record.slot >= 1 and record.slot <= 4, "Platz ausserhalb")
+				seen[record.slot] = true
+				placed += 1
+			end
+		end
+		t.eq(placed, 4, "4 Plaetze belegt, 1 Wesen wartet")
+		t.eq(creatures.a.slot, 1, "gueltiger Platz bleibt")
+	end)
+
 	t.test("Verkaufspreis ist positiv", function()
 		for _, kind in Creatures.Kinds do
 			t.truthy(Creatures.sellValue(kind.key, "Normal", nil) >= Config.Creature.SellMinimum)

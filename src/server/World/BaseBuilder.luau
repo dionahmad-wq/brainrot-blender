@@ -119,6 +119,20 @@ function BaseBuilder.build(index: number, parent: Instance): Model
 		plate:SetAttribute("Slot", slot)
 	end
 
+	-- Schutzschild-Kuppel (unsichtbar, bis der Client sie bei aktivem Schild einblendet)
+	local dome = Builder.part({
+		Name = "ShieldDome",
+		Shape = Enum.PartType.Ball,
+		Size = Vector3.new(size * 1.45, size * 1.45, size * 1.45),
+		CFrame = origin,
+		Color = Color3.fromRGB(120, 220, 255),
+		Material = Enum.Material.ForceField,
+		Transparency = 1,
+		CanCollide = false,
+	}, model)
+	dome.CanQuery = false
+	dome.CanTouch = false
+
 	-- Spawnpunkt (unsichtbar), vorne in der Basis mit Blick zur Mitte
 	local spawnPart = Builder.part({
 		Name = "SpawnPoint",

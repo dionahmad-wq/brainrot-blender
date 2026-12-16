@@ -9,6 +9,8 @@ Assets.Sounds = {
 	Coin = "", -- Muenzen bekommen
 	Error = "", -- Fehler
 	Whoosh = "", -- Etwas fliegt
+	Alarm = "", -- Dein Wesen wird geklaut
+	Squeak = "", -- Quietsche-Gurke
 } :: { [string]: string }
 
 return Assets

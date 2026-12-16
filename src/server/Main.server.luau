@@ -14,6 +14,8 @@ local BaseService = require(Services.BaseService)
 local ConveyorService = require(Services.ConveyorService)
 local CreatureService = require(Services.CreatureService)
 local MixerService = require(Services.MixerService)
+local ShieldService = require(Services.ShieldService)
+local StealService = require(Services.StealService)
 local Guard = require(Services.Guard)
 
 local bases = MapBuilder.build()
@@ -24,6 +26,8 @@ BaseService.start()
 ConveyorService.start()
 CreatureService.start()
 MixerService.start()
+StealService.start()
+ShieldService.start()
 
 -- Der Client meldet sich, sobald er bereit ist. Dann bekommt er alle Daten.
 Guard.connect("RequestSync", function(player: Player)

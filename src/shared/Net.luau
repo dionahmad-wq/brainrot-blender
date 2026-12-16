@@ -20,6 +20,10 @@ Net.Names = {
 	"MixFx", -- S alle: (userId: number, a: string, b: string) Mixer-Show fuer alle
 	"MixResult", -- S: (result: table) Enthuellung fuer den Mixer
 	"Announce", -- S alle: (key: string, vars: table) grosse Durchsage
+	"StealState", -- S: (info: table) Klau-Status fuer Besitzer und Dieb
+	"Squeak", -- C: () Quietsche-Gurke gegen den Dieb
+	"SqueakFx", -- S alle: (thiefUserId: number) Gurken-Bonk-Effekt
+	"Shield", -- C: () Schutzschild einschalten
 }
 
 local FOLDER_NAME = "Remotes"

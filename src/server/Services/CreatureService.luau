@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Signal = require(Shared:WaitForChild("Signal"))
 local Config = require(Shared.Config)
 local CreatureArt = require(Shared.CreatureArt)
 local Creatures = require(Shared.Creatures)
@@ -25,6 +26,13 @@ folder.Name = "Creatures"
 folder.Parent = Workspace
 
 local models: { [string]: Model } = {}
+
+-- Feuert, wenn jemand den Klau-Knopf an einem Wesen gedrueckt hat (StealService entscheidet)
+CreatureService.StealTriggered = Signal.new() :: Signal.Signal<Player, Model>
+
+function CreatureService.getModel(uid: string): Model?
+	return models[uid]
+end
 
 -- Gamepass "+4 Stellplaetze" kommt in Etappe e
 function CreatureService.slotCount(player: Player): number
@@ -104,6 +112,21 @@ function CreatureService.spawnModel(player: Player, uid: string)
 		onSellTriggered(triggeringPlayer, model)
 	end)
 
+	-- Klauen (der Client zeigt es nur bei fremden, ungeschuetzten Wesen)
+	local stealPrompt = Instance.new("ProximityPrompt")
+	stealPrompt.Name = "StealPrompt"
+	stealPrompt.ActionText = "Steal"
+	stealPrompt.HoldDuration = Config.Steal.PromptHold
+	stealPrompt.MaxActivationDistance = Config.Steal.StartDistance - 2
+	stealPrompt.RequiresLineOfSight = false
+	stealPrompt.KeyboardKeyCode = Enum.KeyCode.E
+	stealPrompt.Exclusivity = Enum.ProximityPromptExclusivity.OnePerButton
+	stealPrompt.Enabled = true
+	stealPrompt.Parent = model.PrimaryPart
+	stealPrompt.Triggered:Connect(function(triggeringPlayer)
+		CreatureService.StealTriggered:Fire(triggeringPlayer, model)
+	end)
+
 	models[uid] = model
 	model.Parent = folder
 end
@@ -156,11 +179,47 @@ function CreatureService.remove(player: Player, uid: string)
 	CreatureService.despawnModel(uid)
 end
 
+-- Uebertraegt ein Wesen vom Besitzer zum Dieb. Alles passiert ohne Warten dazwischen (atomar):
+-- Es gibt keinen Moment, in dem das Wesen bei beiden oder bei keinem ist.
+-- Gibt true zurueck, wenn es geklappt hat.
+function CreatureService.transfer(owner: Player, thief: Player, uid: string): boolean
+	local ownerData = PlayerDataService.get(owner)
+	local thiefData = PlayerDataService.get(thief)
+	if not ownerData or not thiefData or owner == thief then
+		return false
+	end
+	local record = ownerData.creatures[uid]
+	if not record or thiefData.creatures[uid] then
+		return false
+	end
+	local slot = CreatureService.freeSlot(thief)
+	if not slot then
+		return false
+	end
+	ownerData.creatures[uid] = nil
+	thiefData.creatures[uid] = {
+		kind = record.kind,
+		rarity = record.rarity,
+		mutation = record.mutation,
+		slot = slot,
+		createdAt = record.createdAt,
+		stolenFrom = owner.UserId,
+	}
+	thiefData.discovered[record.kind] = true
+	-- Anzeige nachziehen
+	CreatureService.despawnModel(uid)
+	CreatureService.spawnModel(thief, uid)
+	PlayerDataService.push(owner, { "creatures" })
+	PlayerDataService.push(thief, { "creatures", "discovered" })
+	return true
+end
+
 function CreatureService.spawnAll(player: Player)
 	local data = PlayerDataService.get(player)
-	if not data then
+	if not data or not BaseService.getBaseIndex(player) then
 		return
 	end
+	Creatures.sanitizeSlots(data.creatures, CreatureService.slotCount(player))
 	for uid in data.creatures do
 		CreatureService.spawnModel(player, uid)
 	end
@@ -190,7 +249,11 @@ function CreatureService.totalIncome(player: Player): number
 end
 
 function CreatureService.start()
+	-- Wesen aufstellen, sobald Basis UND Spielstand da sind (egal in welcher Reihenfolge)
 	BaseService.Assigned:Connect(function(player)
+		CreatureService.spawnAll(player)
+	end)
+	PlayerDataService.Loaded:Connect(function(player)
 		CreatureService.spawnAll(player)
 	end)
 	Players.PlayerRemoving:Connect(CreatureService.despawnAll)
