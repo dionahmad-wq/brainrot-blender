@@ -25,6 +25,9 @@ So findest du freie Sounds am iPad:
 - [ ] Spiel auf create.roblox.com anlegen (siehe README, Schritt 1)
 - [ ] API-Key mit `universe:publish` erstellen (README, Schritt 3)
 - [ ] GitHub Secrets `ROBLOX_API_KEY`, `PLACE_ID` (und optional `UNIVERSE_ID`) eintragen
+- [ ] Servergröße auf **8 Spieler** stellen: Creator Dashboard → dein Spiel → **Places** →
+      Place antippen → **Configure** / **Access** → Max. Spieler = 8.
+      (Das Spiel hat genau 8 Basen. Ein 9. Spieler hätte keine Basis.)
 
 ## Später (Etappe e)
 - [ ] Gamepässe im Creator Dashboard anlegen und IDs in die Config eintragen
