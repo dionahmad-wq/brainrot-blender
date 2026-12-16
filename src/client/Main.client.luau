@@ -7,17 +7,27 @@ local Net = require(Shared.Net)
 
 local ClientState = require(script.Parent.ClientState)
 local ConveyorView = require(script.Parent.Controllers.ConveyorView)
+local CreatureView = require(script.Parent.Controllers.CreatureView)
+local MixerController = require(script.Parent.Controllers.MixerController)
+local MixerView = require(script.Parent.Controllers.MixerView)
 local Effects = require(script.Parent.Controllers.Effects)
 local WorldSigns = require(script.Parent.Controllers.WorldSigns)
 local Hud = require(script.Parent.UI.Hud)
+local Reveal = require(script.Parent.UI.Reveal)
 local Toasts = require(script.Parent.UI.Toasts)
 local Ui = require(script.Parent.UI.Ui)
 
 local gui = Ui.screen("BrainrotHud", 1)
+local revealGui = Ui.screen("BrainrotReveal", 10)
 Toasts.init(gui)
+Toasts.initBanner(revealGui)
 Hud.init(gui)
+MixerController.init(gui)
+Reveal.init(revealGui)
 ConveyorView.init()
+MixerView.init()
 task.spawn(WorldSigns.init)
+task.spawn(CreatureView.init)
 
 Net.get("State").OnClientEvent:Connect(function(patch: any)
 	if type(patch) == "table" then
@@ -49,6 +59,26 @@ Net.get("Bought").OnClientEvent:Connect(function(ingredientId: any)
 	Toasts.show(ClientState.text("conveyor.bought", { item = ClientState.ingredientName(ingredientId) }), "good")
 	Hud.flashChip(ingredientId)
 	Effects.shake(0.25, 0.15)
+end)
+
+Net.get("MixResult").OnClientEvent:Connect(function(result: any)
+	if
+		type(result) ~= "table"
+		or type(result.kind) ~= "string"
+		or type(result.rarity) ~= "string"
+		or type(result.income) ~= "number"
+	then
+		return
+	end
+	MixerController.onMixStarted()
+	Reveal.play(result)
+end)
+
+Net.get("Announce").OnClientEvent:Connect(function(key: any, vars: any)
+	if type(key) == "string" then
+		Toasts.banner(ClientState.text(key, if type(vars) == "table" then vars else nil))
+		Effects.sound("Whoosh", 0.7)
+	end
 end)
 
 Net.get("RequestSync"):FireServer()

@@ -77,4 +77,37 @@ function Toasts.show(text: string, kind: string?)
 	end)
 end
 
+-- Grosse Durchsage fuer alle (z. B. OHIO-Wesen), bunt blinkend
+local bannerGui: ScreenGui? = nil
+function Toasts.initBanner(gui: ScreenGui)
+	bannerGui = gui
+end
+
+function Toasts.banner(text: string)
+	local gui = bannerGui
+	if not gui then
+		return
+	end
+	local label = Ui.label({
+		Text = text,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.3),
+		Size = UDim2.new(0.9, 0, 0, 64),
+		TextColor3 = Theme.Colors.Coin,
+		ZIndex = 30,
+		Parent = gui,
+	})
+	local scale = Ui.new("UIScale", { Scale = 0.2, Parent = label })
+	TweenService:Create(scale, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 })
+		:Play()
+	task.spawn(function()
+		local start = os.clock()
+		while os.clock() - start < 5 and label.Parent do
+			label.TextColor3 = Color3.fromHSV((os.clock() * 0.8) % 1, 0.7, 1)
+			task.wait(0.05)
+		end
+		label:Destroy()
+	end)
+end
+
 return Toasts

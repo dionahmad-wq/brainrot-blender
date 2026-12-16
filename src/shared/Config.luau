@@ -21,19 +21,21 @@ Config.StartCoins = 100
 Config.StarterIngredients = { "pickle", "sock" }
 
 -- 12 Zutaten, sortiert nach Stufe (tier) und Preis.
+-- value = Grundwert fuer die Einnahmen. Ein Wesen verdient (valueA + valueB) * Creature.IncomeFactor
+-- Muenzen pro Sekunde. Teure Zutaten brauchen laenger, bis sie sich bezahlt machen (Balancing).
 Config.Ingredients = {
-	{ id = "pickle", tier = 1, price = 15, value = 1, root = "Gurk" },
-	{ id = "sock", tier = 1, price = 20, value = 1.3, root = "Sock" },
-	{ id = "banana", tier = 1, price = 25, value = 1.6, root = "Banan" },
-	{ id = "duck", tier = 2, price = 80, value = 5, root = "Quak" },
-	{ id = "toaster", tier = 2, price = 100, value = 6.5, root = "Toast" },
-	{ id = "brush", tier = 2, price = 120, value = 8, root = "Schrubb" },
-	{ id = "goose", tier = 3, price = 400, value = 25, root = "Gans" },
-	{ id = "pizza", tier = 3, price = 500, value = 32, root = "Pizz" },
-	{ id = "cactus", tier = 3, price = 600, value = 40, root = "Pieks" },
-	{ id = "trumpet", tier = 4, price = 2500, value = 150, root = "Tröt" },
-	{ id = "fridge", tier = 4, price = 3000, value = 190, root = "Kühl" },
-	{ id = "discoball", tier = 5, price = 12000, value = 800, root = "Disko" },
+	{ id = "pickle", tier = 1, price = 15, value = 2.5, root = "Gurk" },
+	{ id = "sock", tier = 1, price = 20, value = 3.3, root = "Sock" },
+	{ id = "banana", tier = 1, price = 25, value = 4.2, root = "Banan" },
+	{ id = "duck", tier = 2, price = 80, value = 6.7, root = "Quak" },
+	{ id = "toaster", tier = 2, price = 100, value = 8.3, root = "Toast" },
+	{ id = "brush", tier = 2, price = 120, value = 10, root = "Schrubb" },
+	{ id = "goose", tier = 3, price = 400, value = 20, root = "Gans" },
+	{ id = "pizza", tier = 3, price = 500, value = 25, root = "Pizz" },
+	{ id = "cactus", tier = 3, price = 600, value = 30, root = "Pieks" },
+	{ id = "trumpet", tier = 4, price = 2500, value = 71, root = "Tröt" },
+	{ id = "fridge", tier = 4, price = 3000, value = 86, root = "Kühl" },
+	{ id = "discoball", tier = 5, price = 12000, value = 200, root = "Disko" },
 } :: { Ingredient }
 
 local byId: { [string]: Ingredient } = {}
@@ -91,6 +93,53 @@ Config.Conveyor = {
 	TierWeights = { 46, 28, 16, 8, 2 },
 	-- In den ersten Sekunden eines Servers sind garantiert billige Zutaten da
 	StartBurst = 8,
+}
+
+-- Mixer in der Kartenmitte
+Config.Mixer = {
+	X = 0,
+	Z = 0,
+	MaxDistance = 32, -- so nah muss man am Mixer sein
+	Duration = 3, -- Sekunden Spannung bis zur Enthuellung
+	Cooldown = 4.5, -- Sekunden bis man wieder mixen kann
+	Cost = 0, -- Mixen selbst kostet nichts (nur die Zutaten)
+}
+
+-- Wesen
+Config.Creature = {
+	IncomeFactor = 0.1, -- Muenzen pro Sekunde = (valueA + valueB) * IncomeFactor * Boni
+	SellSeconds = 60, -- Verkaufspreis = so viele Sekunden Einnahmen
+	SellMinimum = 5,
+	BodyScale = 1.25,
+	HeadScale = 0.75,
+	SellDistance = 14,
+}
+
+-- Seltenheiten. weight = Grundgewicht, luck = wie stark bessere Zutaten diese Stufe foerdern.
+Config.Rarities = {
+	{ id = "Normal", weight = 600, luck = 0, multiplier = 1, color = { 200, 200, 210 } },
+	{ id = "Sus", weight = 220, luck = 0.5, multiplier = 1.5, color = { 255, 90, 110 } },
+	{ id = "Cooked", weight = 100, luck = 1, multiplier = 2.5, color = { 255, 150, 40 } },
+	{ id = "Goofy", weight = 50, luck = 1.5, multiplier = 4, color = { 90, 230, 90 } },
+	{ id = "Sigma", weight = 25, luck = 2, multiplier = 8, color = { 90, 140, 255 } },
+	{ id = "OHIO", weight = 5, luck = 2, multiplier = 25, color = { 255, 215, 0 } },
+}
+Config.AnnounceRarity = "OHIO" -- diese Seltenheit wird dem ganzen Server verkuendet
+
+-- Mutationen: chance = Wahrscheinlichkeit, dass ueberhaupt eine kommt
+Config.Mutations = {
+	Chance = 0.04,
+	List = {
+		{ id = "Gold", weight = 40, multiplier = 2, scale = 1 },
+		{ id = "Rainbow", weight = 15, multiplier = 3, scale = 1 },
+		{ id = "Giant", weight = 25, multiplier = 1.5, scale = 1.6 },
+		{ id = "Tiny", weight = 20, multiplier = 1.2, scale = 0.6 },
+	},
+}
+
+Config.Economy = {
+	IncomeTick = 1, -- alle x Sekunden werden Einnahmen gutgeschrieben
+	RebirthBonus = 0.5, -- +50 % Einnahmen pro Rebirth (Etappe e)
 }
 
 Config.Remote = {

@@ -45,6 +45,41 @@ Lang.Strings = {
 		["ing.trumpet"] = "Trumpet",
 		["ing.fridge"] = "Fridge",
 		["ing.discoball"] = "Disco Ball",
+
+		-- Mixer
+		["mixer.mix"] = "MIX!",
+		["mixer.goTo"] = "Go to the mixer!",
+		["mixer.pick2"] = "Tap 2 ingredients",
+		["mixer.pick1"] = "Tap 1 more",
+		["mixer.mixing"] = "Mixing...",
+		["reveal.perSecond"] = "+{amount}/s",
+		["reveal.ok"] = "NICE!",
+		["reveal.new"] = "NEW!",
+		["announce.rare"] = "{player} mixed an OHIO creature: {name}!",
+
+		-- Wesen
+		["creature.sell"] = "Sell",
+		["creature.sold"] = "Sold for {amount} coins!",
+		["creature.placed"] = "{name} moved into your base!",
+
+		-- Seltenheiten und Mutationen
+		["rarity.Normal"] = "Normal",
+		["rarity.Sus"] = "Sus",
+		["rarity.Cooked"] = "Cooked",
+		["rarity.Goofy"] = "Goofy",
+		["rarity.Sigma"] = "Sigma",
+		["rarity.OHIO"] = "OHIO",
+		["mutation.Gold"] = "Gold",
+		["mutation.Rainbow"] = "Rainbow",
+		["mutation.Giant"] = "Giant",
+		["mutation.Tiny"] = "Tiny",
+
+		["error.same"] = "Pick 2 different ones!",
+		["error.missing"] = "You don't have that!",
+		["error.baseFull"] = "Base is full! Sell a creature.",
+		["error.mixerFar"] = "Go to the mixer!",
+		["error.mixing"] = "The mixer is still busy!",
+		["error.noBase"] = "You have no base!",
 	},
 	de = {
 		["hud.coins"] = "Münzen",
@@ -76,6 +111,38 @@ Lang.Strings = {
 		["ing.trumpet"] = "Trompete",
 		["ing.fridge"] = "Kühlschrank",
 		["ing.discoball"] = "Discokugel",
+
+		["mixer.mix"] = "MIXEN!",
+		["mixer.goTo"] = "Geh zum Mixer!",
+		["mixer.pick2"] = "Tippe 2 Zutaten an",
+		["mixer.pick1"] = "Noch 1 antippen",
+		["mixer.mixing"] = "Mixt...",
+		["reveal.perSecond"] = "+{amount}/s",
+		["reveal.ok"] = "NICE!",
+		["reveal.new"] = "NEU!",
+		["announce.rare"] = "{player} hat ein OHIO-Wesen gemixt: {name}!",
+
+		["creature.sell"] = "Verkaufen",
+		["creature.sold"] = "Für {amount} Münzen verkauft!",
+		["creature.placed"] = "{name} wohnt jetzt in deiner Basis!",
+
+		["rarity.Normal"] = "Normal",
+		["rarity.Sus"] = "Sus",
+		["rarity.Cooked"] = "Cooked",
+		["rarity.Goofy"] = "Goofy",
+		["rarity.Sigma"] = "Sigma",
+		["rarity.OHIO"] = "OHIO",
+		["mutation.Gold"] = "Gold",
+		["mutation.Rainbow"] = "Regenbogen",
+		["mutation.Giant"] = "Riesig",
+		["mutation.Tiny"] = "Winzig",
+
+		["error.same"] = "Nimm 2 verschiedene!",
+		["error.missing"] = "Das hast du nicht!",
+		["error.baseFull"] = "Basis ist voll! Verkauf ein Wesen.",
+		["error.mixerFar"] = "Geh zum Mixer!",
+		["error.mixing"] = "Der Mixer ist noch beschäftigt!",
+		["error.noBase"] = "Du hast keine Basis!",
 	},
 } :: { [string]: { [string]: string } }
 

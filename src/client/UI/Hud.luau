@@ -176,6 +176,28 @@ local function refreshBackpack()
 	end
 end
 
+-- Ausgewaehlte Zutaten (fuer den Mixer) dick gelb umranden
+local selected: { [string]: number } = {}
+local function applySelection()
+	for id, chip in chips do
+		local stroke = chip:FindFirstChildOfClass("UIStroke")
+		local count = selected[id]
+		if stroke then
+			stroke.Color = if count then Theme.Colors.Coin else Theme.Colors.Outline
+			stroke.Thickness = if count then 6 else 3
+		end
+		chip.BackgroundColor3 = if count then Color3.fromRGB(255, 245, 190) else Theme.Colors.Panel
+	end
+end
+
+function Hud.setSelected(ids: { string })
+	table.clear(selected)
+	for _, id in ids do
+		selected[id] = (selected[id] or 0) + 1
+	end
+	applySelection()
+end
+
 -- Kurz aufblinken lassen, wenn etwas dazukommt
 function Hud.flashChip(id: string)
 	local chip = chips[id]
@@ -206,6 +228,11 @@ function Hud.init(gui: ScreenGui)
 		end
 	end)
 	ClientState.LanguageChanged:Connect(refreshBackpack)
+	ClientState.Changed:Connect(function(key)
+		if key == "ingredients" then
+			applySelection()
+		end
+	end)
 
 	-- Zahlen zaehlen sichtbar hoch
 	RunService.RenderStepped:Connect(function(dt)

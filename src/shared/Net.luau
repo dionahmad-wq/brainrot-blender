@@ -16,6 +16,10 @@ Net.Names = {
 	"ConveyorRemove", -- S: (offerId: number, buyerUserId: number?)
 	"Bought", -- S: (ingredientId: string) Feedback fuer den Kaeufer
 	"BaseAssigned", -- S: (baseIndex: number)
+	"Mix", -- C: (ingredientA: string, ingredientB: string)
+	"MixFx", -- S alle: (userId: number, a: string, b: string) Mixer-Show fuer alle
+	"MixResult", -- S: (result: table) Enthuellung fuer den Mixer
+	"Announce", -- S alle: (key: string, vars: table) grosse Durchsage
 }
 
 local FOLDER_NAME = "Remotes"
