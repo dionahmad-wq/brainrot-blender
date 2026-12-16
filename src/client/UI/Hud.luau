@@ -38,7 +38,7 @@ local function floatingText(text: string, color: Color3)
 		Text = text,
 		TextColor3 = color,
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 1, 0),
+		Position = UDim2.fromScale(0.5, 1),
 		Size = UDim2.fromOffset(160, 34),
 		Parent = coinFrame,
 	})
@@ -87,7 +87,7 @@ end
 local function buildBackpack(gui: ScreenGui)
 	local panel = Ui.new("Frame", {
 		Name = "Backpack",
-		Position = UDim2.new(0, 8, 0, 80),
+		Position = UDim2.fromOffset(8, 80),
 		Size = UDim2.new(0, 86, 0.6, -40),
 		BackgroundColor3 = Color3.fromRGB(40, 30, 80),
 		BackgroundTransparency = 0.25,

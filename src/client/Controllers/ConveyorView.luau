@@ -75,7 +75,7 @@ local function addItem(offer: Offer)
 
 	-- Preisschild (waechst mit der Entfernung mit, darum in Studs)
 	local billboard = Ui.new("BillboardGui", {
-		Size = UDim2.new(4.5, 0, 1.6, 0),
+		Size = UDim2.fromScale(4.5, 1.6),
 		StudsOffset = Vector3.new(0, height + 1.2, 0),
 		AlwaysOnTop = false,
 		LightInfluence = 0,
