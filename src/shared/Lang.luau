@@ -92,10 +92,10 @@ function Lang.get(language: string, key: string, vars: { [string]: any }?): stri
 	local tableForLanguage = Lang.Strings[language] or Lang.Strings[Lang.Default]
 	local text = tableForLanguage[key] or Lang.Strings[Lang.Default][key] or key
 	if vars then
-		text = string.gsub(text, "{(%w+)}", function(name: string): string?
+		text = string.gsub(text, "{(%w+)}", function(name: string): string
 			local value = vars[name]
 			if value == nil then
-				return nil
+				return "{" .. name .. "}"
 			end
 			return tostring(value)
 		end)

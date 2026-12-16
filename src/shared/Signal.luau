@@ -1,35 +1,37 @@
 --!strict
 -- Minimales Signal (wie ein Event) fuer Code, der Aenderungen beobachten will.
-local Signal = {}
-Signal.__index = Signal
 
-export type Connection = { Disconnect: (self: Connection) -> () }
+export type Connection = { Disconnect: () -> () }
 export type Signal<T...> = {
 	Connect: (self: Signal<T...>, callback: (T...) -> ()) -> Connection,
 	Fire: (self: Signal<T...>, T...) -> (),
 }
 
+local Signal = {}
+
 function Signal.new<T...>(): Signal<T...>
-	local self = setmetatable({ _listeners = {} :: { [number]: (T...) -> () }, _nextId = 0 }, Signal)
-	return self :: any
-end
+	local listeners: { [number]: (T...) -> () } = {}
+	local nextId = 0
+	local signal = {}
 
-function Signal:Connect(callback)
-	self._nextId += 1
-	local id = self._nextId
-	self._listeners[id] = callback
-	local listeners = self._listeners
-	return {
-		Disconnect = function()
-			listeners[id] = nil
-		end,
-	}
-end
-
-function Signal:Fire(...)
-	for _, callback in table.clone(self._listeners) do
-		callback(...)
+	function signal.Connect(_self: Signal<T...>, callback: (T...) -> ()): Connection
+		nextId += 1
+		local id = nextId
+		listeners[id] = callback
+		return {
+			Disconnect = function()
+				listeners[id] = nil
+			end,
+		}
 	end
+
+	function signal.Fire(_self: Signal<T...>, ...: T...)
+		for _, callback in table.clone(listeners) do
+			callback(...)
+		end
+	end
+
+	return signal :: any
 end
 
 return Signal

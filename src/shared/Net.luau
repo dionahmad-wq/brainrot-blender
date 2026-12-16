@@ -23,8 +23,11 @@ local cache: { [string]: RemoteEvent } = {}
 
 function Net.setupServer()
 	assert(RunService:IsServer(), "Net.setupServer nur auf dem Server")
-	local folder = ReplicatedStorage:FindFirstChild(FOLDER_NAME)
-	if not folder then
+	local folder: Instance
+	local existing = ReplicatedStorage:FindFirstChild(FOLDER_NAME)
+	if existing then
+		folder = existing
+	else
 		folder = Instance.new("Folder")
 		folder.Name = FOLDER_NAME
 		folder.Parent = ReplicatedStorage

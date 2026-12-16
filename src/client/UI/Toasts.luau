@@ -33,7 +33,7 @@ function Toasts.show(text: string, kind: string?)
 		return
 	end
 	-- Hoechstens 3 Meldungen gleichzeitig
-	local existing = {}
+	local existing: { Instance } = {}
 	for _, child in parent:GetChildren() do
 		if child:IsA("TextLabel") then
 			table.insert(existing, child)

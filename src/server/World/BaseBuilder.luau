@@ -58,24 +58,33 @@ function BaseBuilder.build(index: number, parent: Instance): Model
 	local rimHeight = 2
 	local rimThickness = 1.2
 	local half = size / 2
-	local rims = {
-		{ Vector3.new(size, rimHeight, rimThickness), CFrame.new(0, rimHeight / 2, half - rimThickness / 2) },
-		{ Vector3.new(rimThickness, rimHeight, size), CFrame.new(-half + rimThickness / 2, rimHeight / 2, 0) },
-		{ Vector3.new(rimThickness, rimHeight, size), CFrame.new(half - rimThickness / 2, rimHeight / 2, 0) },
+	local rims: { { size: Vector3, cf: CFrame } } = {
 		{
-			Vector3.new(size * 0.3, rimHeight, rimThickness),
-			CFrame.new(-half + size * 0.15, rimHeight / 2, -half + 0.6),
+			size = Vector3.new(size, rimHeight, rimThickness),
+			cf = CFrame.new(0, rimHeight / 2, half - rimThickness / 2),
 		},
 		{
-			Vector3.new(size * 0.3, rimHeight, rimThickness),
-			CFrame.new(half - size * 0.15, rimHeight / 2, -half + 0.6),
+			size = Vector3.new(rimThickness, rimHeight, size),
+			cf = CFrame.new(-half + rimThickness / 2, rimHeight / 2, 0),
+		},
+		{
+			size = Vector3.new(rimThickness, rimHeight, size),
+			cf = CFrame.new(half - rimThickness / 2, rimHeight / 2, 0),
+		},
+		{
+			size = Vector3.new(size * 0.3, rimHeight, rimThickness),
+			cf = CFrame.new(-half + size * 0.15, rimHeight / 2, -half + 0.6),
+		},
+		{
+			size = Vector3.new(size * 0.3, rimHeight, rimThickness),
+			cf = CFrame.new(half - size * 0.15, rimHeight / 2, -half + 0.6),
 		},
 	}
 	for i, rim in rims do
 		Builder.part({
 			Name = "Rim" .. i,
-			Size = rim[1],
-			CFrame = origin * rim[2],
+			Size = rim.size,
+			CFrame = origin * rim.cf,
 			Color = color,
 		}, model)
 	end
