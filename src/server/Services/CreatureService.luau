@@ -248,6 +248,18 @@ function CreatureService.totalIncome(player: Player): number
 	return total
 end
 
+-- Bonus-Multiplikator: Event "Doppelte Muenzen" und Gamepass "2x Muenzen" (Etappe e)
+function CreatureService.boost(player: Player): number
+	local boost = 1
+	if Workspace:GetAttribute("EventId") == "DoubleCoins" then
+		boost *= 2
+	end
+	if player:GetAttribute("CoinPass") == true then
+		boost *= 2
+	end
+	return boost
+end
+
 function CreatureService.start()
 	-- Wesen aufstellen, sobald Basis UND Spielstand da sind (egal in welcher Reihenfolge)
 	BaseService.Assigned:Connect(function(player)
@@ -266,7 +278,7 @@ function CreatureService.start()
 			for _, player in Players:GetPlayers() do
 				local income = CreatureService.totalIncome(player)
 				if income > 0 then
-					PlayerDataService.addCoins(player, income * tick)
+					PlayerDataService.addCoins(player, income * tick * CreatureService.boost(player))
 				end
 			end
 		end

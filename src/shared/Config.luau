@@ -172,6 +172,51 @@ Config.Shield = {
 	Cooldown = 180, -- Wartezeit nach Ende des Schilds
 }
 
+-- Taegliche Belohnung (Tag 1..7, danach wieder Tag 1)
+Config.Daily = {
+	Rewards = { 100, 250, 500, 800, 1200, 1800, 3000 },
+	Cooldown = 20 * 3600, -- frueheste naechste Abholung
+	StreakReset = 48 * 3600, -- wer laenger weg ist, faengt wieder bei Tag 1 an
+}
+
+-- Offline-Einnahmen
+Config.Offline = {
+	MaxSeconds = 8 * 3600, -- hoechstens 8 Stunden
+	Factor = 0.5, -- offline verdient man die Haelfte
+	MinSeconds = 60, -- unter einer Minute gibt es nichts
+}
+
+-- Sammelbuch-Belohnungen
+Config.Book = {
+	Milestones = {
+		{ count = 10, coins = 500 },
+		{ count = 25, coins = 5000 },
+		{ count = 50, coins = 50000 },
+		{ count = 66, coins = 250000 },
+	},
+	PageSize = 12,
+}
+
+-- Server-Events
+Config.Events = {
+	Interval = 300, -- alle 5 Minuten
+	Duration = 60,
+	List = { "PickleRain", "Giant", "MoonGravity", "DoubleCoins" },
+	MoonGravityFactor = 0.3,
+	GiantScale = 2,
+	PickleRainMax = 25, -- hoechstens so viele Gurken gleichzeitig
+	PickleRainInterval = 0.6,
+	PickleRewardSeconds = 5, -- eine Gurke = so viele Sekunden Einnahmen
+	PickleRewardMin = 10,
+}
+
+-- Bestenliste
+Config.Leaderboard = {
+	StoreName = "TotalEarned_v1",
+	RefreshInterval = 120,
+	Size = 10,
+}
+
 Config.Remote = {
 	-- allgemeine Bremse gegen Spam: maximal so viele Anfragen pro Sekunde und Remote
 	MaxRequestsPerSecond = 8,

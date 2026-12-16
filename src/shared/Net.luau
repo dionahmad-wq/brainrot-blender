@@ -24,6 +24,11 @@ Net.Names = {
 	"Squeak", -- C: () Quietsche-Gurke gegen den Dieb
 	"SqueakFx", -- S alle: (thiefUserId: number) Gurken-Bonk-Effekt
 	"Shield", -- C: () Schutzschild einschalten
+	"ClaimDaily", -- C: () taegliche Belohnung abholen
+	"ClaimBook", -- C: (index: number) Sammelbuch-Meilenstein abholen
+	"SetLanguage", -- C: (language: string)
+	"TutorialDone", -- C: ()
+	"BigMessage", -- S: (key: string, vars: table?) grosse Meldung nur fuer einen Spieler
 }
 
 local FOLDER_NAME = "Remotes"

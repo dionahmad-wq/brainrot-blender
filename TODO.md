@@ -17,9 +17,11 @@ So findest du freie Sounds am iPad:
 | Plop | Zutat gekauft | offen |
 | Coin | Münzen bekommen | offen |
 | Error | Fehler-Meldung | offen |
-| Whoosh | Etwas fliegt | offen |
-
-(Ab Etappe d kommen weitere Sounds dazu: Mixer, Enthüllung, Alarm, Quietsche-Gurke.)
+| Whoosh | Etwas fliegt, Enthüllung, Durchsage | offen |
+| Alarm | Dein Wesen wird geklaut | offen |
+| Squeak | Quietsche-Gurke bonkt den Dieb | offen |
+| Click | Knopf gedrückt (noch nicht benutzt) | offen |
+| Event | Event startet (noch nicht benutzt) | offen |
 
 ## Einmalig einrichten
 - [ ] Spiel auf create.roblox.com anlegen (siehe README, Schritt 1)

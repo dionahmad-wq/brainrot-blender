@@ -104,6 +104,15 @@ function WorldSigns.init()
 			end))
 		end
 	end
+	-- Schilder, die spaeter dazukommen (z. B. die Bestenliste)
+	map.DescendantAdded:Connect(function(descendant)
+		local key = descendant:GetAttribute("SignKey")
+		if descendant:IsA("BasePart") and type(key) == "string" then
+			refresh(makeSign(descendant, function()
+				return ClientState.text(key)
+			end))
+		end
+	end)
 	ClientState.LanguageChanged:Connect(refreshAll)
 end
 

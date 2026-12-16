@@ -188,7 +188,7 @@ end
 function StealController.init(gui: ScreenGui)
 	alarm = Ui.label({
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 140),
+		Position = UDim2.new(0.5, 0, 0, 290),
 		Size = UDim2.new(0.9, 0, 0, 52),
 		TextColor3 = Theme.Colors.Bad,
 		Visible = false,

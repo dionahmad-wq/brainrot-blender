@@ -11,6 +11,8 @@ Assets.Sounds = {
 	Whoosh = "", -- Etwas fliegt
 	Alarm = "", -- Dein Wesen wird geklaut
 	Squeak = "", -- Quietsche-Gurke
+	Click = "", -- Knopf gedrueckt
+	Event = "", -- Event startet
 } :: { [string]: string }
 
 return Assets

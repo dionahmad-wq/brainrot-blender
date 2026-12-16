@@ -42,12 +42,18 @@ local function tween(instance: Instance, time: number, props: { [string]: any },
 	return t
 end
 
+Reveal.Closed = nil :: (() -> ())?
+
 local function close()
 	local frame = current
 	if not frame then
 		return
 	end
 	current = nil
+	local callback = Reveal.Closed
+	if callback then
+		task.spawn(callback)
+	end
 	local fade = tween(frame, 0.25, { BackgroundTransparency = 1 }, Enum.EasingStyle.Quad)
 	for _, child in frame:GetChildren() do
 		if child:IsA("GuiObject") then

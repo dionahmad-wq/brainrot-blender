@@ -27,7 +27,7 @@ local hint: TextLabel
 local arrow: Part
 local busyUntil = 0
 
-local function isNearMixer(): boolean
+local function isNearMixerImpl(): boolean
 	local character = Players.LocalPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 	if not root then
@@ -72,7 +72,7 @@ end
 
 local function updateButton()
 	local now = os.clock()
-	local near = isNearMixer()
+	local near = isNearMixerImpl()
 	local ready = #selection == 2 and near and now >= busyUntil
 	button.Visible = #selection > 0 or now < busyUntil
 	if now < busyUntil then
@@ -91,8 +91,23 @@ local function updateButton()
 	button.Active = ready
 	-- Pfeil ueber dem Mixer, solange man 2 Zutaten hat, aber zu weit weg ist
 	arrow.Transparency = if #selection == 2 and not near then 0 else 1
-	hint.Visible = #selection == 0 and now >= busyUntil and MixerController.hasTwoDifferent()
+	hint.Visible = #selection == 0
+		and now >= busyUntil
+		and ClientState.data.tutorialDone == true
+		and MixerController.hasTwoDifferent()
 	hint.Text = ClientState.text("mixer.pick2")
+end
+
+function MixerController.selectionCount(): number
+	return #selection
+end
+
+function MixerController.isNearMixer(): boolean
+	return isNearMixerImpl()
+end
+
+function MixerController.buttonPosition(): GuiObject
+	return button
 end
 
 function MixerController.hasTwoDifferent(): boolean
@@ -112,7 +127,7 @@ local function onPress()
 	if #selection < 2 then
 		return
 	end
-	if not isNearMixer() then
+	if not isNearMixerImpl() then
 		Toasts.show(ClientState.text("error.mixerFar"), "error")
 		return
 	end

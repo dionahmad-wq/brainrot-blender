@@ -16,7 +16,7 @@ GitHub baut die Spieldatei und lädt sie zu Roblox hoch.
 | a | Karte, 8 Basen, Münzen, Laufband, automatische Prüfung | ✅ fertig |
 | b | Mixer und Wesen-Generator (66 Wesen) | ✅ fertig |
 | c | Klauen, Quietsche-Gurke, Schild, Speichern | ✅ fertig |
-| d | Menüs, Sammelbuch, Events, Sounds, Tutorial | ⏳ |
+| d | Menüs, Sammelbuch, Events, Sounds, Tutorial | ✅ fertig (Sounds = Platzhalter) |
 | e | Gamepässe, Feinschliff, Balancing | ⏳ |
 
 Offene Punkte, die du erledigen musst (z. B. Sound-IDs), stehen in [TODO.md](TODO.md).

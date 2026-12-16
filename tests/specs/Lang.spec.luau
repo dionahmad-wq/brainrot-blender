@@ -32,6 +32,20 @@ return function(t)
 		t.eq(Lang.fromLocale(nil), "en")
 	end)
 
+	t.test("Tutorial-Texte haben hoechstens 5 Woerter", function()
+		for _, language in Lang.Supported do
+			for key, text in Lang.Strings[language] do
+				if string.sub(key, 1, 4) == "tut." then
+					local words = 0
+					for _ in string.gmatch(text, "%S+") do
+						words += 1
+					end
+					t.truthy(words <= 5, language .. " " .. key .. " hat " .. words .. " Woerter")
+				end
+			end
+		end
+	end)
+
 	t.test("Platzhalter in beiden Sprachen gleich", function()
 		for key, english in Lang.Strings.en do
 			local german = Lang.Strings.de[key]

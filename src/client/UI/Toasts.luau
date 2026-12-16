@@ -13,7 +13,7 @@ function Toasts.init(gui: ScreenGui)
 	container = Ui.new("Frame", {
 		Name = "Toasts",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 84),
+		Position = UDim2.new(0.5, 0, 0, 134),
 		Size = UDim2.fromOffset(360, 200),
 		BackgroundTransparency = 1,
 		Parent = gui,
