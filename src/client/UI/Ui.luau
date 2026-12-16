@@ -106,10 +106,8 @@ function Ui.viewport(model: Model, height: number, parent: Instance): ViewportFr
 	})
 	local camera = Instance.new("Camera")
 	camera.FieldOfView = 40
-	camera.CFrame = CFrame.lookAt(
-		Vector3.new(height * 0.6, height * 0.85, -height * 1.9),
-		Vector3.new(0, height * 0.48, 0)
-	)
+	camera.CFrame =
+		CFrame.lookAt(Vector3.new(height * 0.6, height * 0.85, -height * 1.9), Vector3.new(0, height * 0.48, 0))
 	camera.Parent = viewport
 	viewport.CurrentCamera = camera
 	model:PivotTo(CFrame.identity)

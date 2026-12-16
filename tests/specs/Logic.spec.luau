@@ -43,7 +43,10 @@ return function(t)
 			local a = BaseLayout.base(i)
 			local distance = math.sqrt(a.x * a.x + a.z * a.z)
 			t.truthy(math.abs(distance - Config.Map.BaseRadius) < 0.001, "Radius Basis " .. i)
-			t.truthy(distance + size / 2 * math.sqrt(2) < Config.Map.IslandRadius, "Basis " .. i .. " ragt ueber die Insel")
+			t.truthy(
+				distance + size / 2 * math.sqrt(2) < Config.Map.IslandRadius,
+				"Basis " .. i .. " ragt ueber die Insel"
+			)
 			for j = i + 1, Config.Map.BaseCount do
 				local b = BaseLayout.base(j)
 				local dx, dz = a.x - b.x, a.z - b.z
@@ -72,7 +75,10 @@ return function(t)
 			t.truthy(math.abs(x) + plate / 2 < half, "Platz " .. slot .. " x")
 			t.truthy(math.abs(z) + plate / 2 < half, "Platz " .. slot .. " z")
 			for _, other in seen do
-				t.truthy(math.abs(other[1] - x) >= plate or math.abs(other[2] - z) >= plate, "Platz " .. slot .. " ueberlappt")
+				t.truthy(
+					math.abs(other[1] - x) >= plate or math.abs(other[2] - z) >= plate,
+					"Platz " .. slot .. " ueberlappt"
+				)
 			end
 			table.insert(seen, { x, z })
 		end

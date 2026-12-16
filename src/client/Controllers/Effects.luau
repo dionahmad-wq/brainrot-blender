@@ -52,15 +52,10 @@ function Effects.poof(position: Vector3, color: Color3?, amount: number?)
 		activeParts += 1
 		local direction = Vector3.new(math.random() - 0.5, math.random() * 0.8 + 0.2, math.random() - 0.5).Unit
 		local target = position + direction * (2 + math.random() * 2.5)
-		local tween = TweenService:Create(
-			part,
-			TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-			{
-				CFrame = CFrame.new(target)
-					* CFrame.Angles(math.random() * 6, math.random() * 6, 0),
-				Size = Vector3.new(0.05, 0.05, 0.05),
-			}
-		)
+		local tween = TweenService:Create(part, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			CFrame = CFrame.new(target) * CFrame.Angles(math.random() * 6, math.random() * 6, 0),
+			Size = Vector3.new(0.05, 0.05, 0.05),
+		})
 		tween:Play()
 		tween.Completed:Once(function()
 			part:Destroy()
@@ -83,11 +78,8 @@ function Effects.shake(strength: number, duration: number)
 		local start = os.clock()
 		while os.clock() - start < duration and token == shakeToken do
 			local fade = 1 - (os.clock() - start) / duration
-			humanoid.CameraOffset = Vector3.new(
-				(math.random() - 0.5) * strength * fade,
-				(math.random() - 0.5) * strength * fade,
-				0
-			)
+			humanoid.CameraOffset =
+				Vector3.new((math.random() - 0.5) * strength * fade, (math.random() - 0.5) * strength * fade, 0)
 			task.wait()
 		end
 		if token == shakeToken then

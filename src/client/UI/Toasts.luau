@@ -68,7 +68,8 @@ function Toasts.show(text: string, kind: string?)
 		:Play()
 	task.delay(1.8, function()
 		if label.Parent then
-			local fade = TweenService:Create(label, TweenInfo.new(0.3), { BackgroundTransparency = 1, TextTransparency = 1 })
+			local fade =
+				TweenService:Create(label, TweenInfo.new(0.3), { BackgroundTransparency = 1, TextTransparency = 1 })
 			fade:Play()
 			fade.Completed:Wait()
 			label:Destroy()

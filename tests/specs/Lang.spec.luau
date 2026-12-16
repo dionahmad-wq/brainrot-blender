@@ -36,7 +36,10 @@ return function(t)
 		for key, english in Lang.Strings.en do
 			local german = Lang.Strings.de[key]
 			for name in string.gmatch(english, "{(%w+)}") do
-				t.truthy(string.find(german, "{" .. name .. "}", 1, true), key .. ": {" .. name .. "} fehlt auf Deutsch")
+				t.truthy(
+					string.find(german, "{" .. name .. "}", 1, true),
+					key .. ": {" .. name .. "} fehlt auf Deutsch"
+				)
 			end
 		end
 	end)

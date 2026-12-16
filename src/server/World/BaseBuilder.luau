@@ -62,8 +62,14 @@ function BaseBuilder.build(index: number, parent: Instance): Model
 		{ Vector3.new(size, rimHeight, rimThickness), CFrame.new(0, rimHeight / 2, half - rimThickness / 2) },
 		{ Vector3.new(rimThickness, rimHeight, size), CFrame.new(-half + rimThickness / 2, rimHeight / 2, 0) },
 		{ Vector3.new(rimThickness, rimHeight, size), CFrame.new(half - rimThickness / 2, rimHeight / 2, 0) },
-		{ Vector3.new(size * 0.3, rimHeight, rimThickness), CFrame.new(-half + size * 0.15, rimHeight / 2, -half + 0.6) },
-		{ Vector3.new(size * 0.3, rimHeight, rimThickness), CFrame.new(half - size * 0.15, rimHeight / 2, -half + 0.6) },
+		{
+			Vector3.new(size * 0.3, rimHeight, rimThickness),
+			CFrame.new(-half + size * 0.15, rimHeight / 2, -half + 0.6),
+		},
+		{
+			Vector3.new(size * 0.3, rimHeight, rimThickness),
+			CFrame.new(half - size * 0.15, rimHeight / 2, -half + 0.6),
+		},
 	}
 	for i, rim in rims do
 		Builder.part({

@@ -89,7 +89,8 @@ local function buildMixer(map: Folder)
 		Color = RGB(255, 230, 60),
 		Material = Enum.Material.Neon,
 	}, mixer)
-	local jar = Builder.cylinder("Jar", Vector3.new(0, GROUND + 6, 0), 14, 14, RGB(200, 240, 255), mixer, Enum.Material.Glass)
+	local jar =
+		Builder.cylinder("Jar", Vector3.new(0, GROUND + 6, 0), 14, 14, RGB(200, 240, 255), mixer, Enum.Material.Glass)
 	jar.Transparency = 0.55
 	jar.CanCollide = true
 	Builder.cylinder("Lid", Vector3.new(0, GROUND + 20, 0), 1.6, 15, RGB(255, 70, 110), mixer)
