@@ -1,0 +1,108 @@
+# Manuell starten: GitHub -> Actions -> "Publish to Roblox" -> "Run workflow".
+# Baut das Spiel und veroeffentlicht es ueber die Roblox Open Cloud API
+# (Assets API, PATCH /assets/v1/assets/{placeId}), laut create.roblox.com/docs,
+# Stand der Doku: Dezember 2026.
+#
+# Benoetigte GitHub Secrets (Settings -> Secrets and variables -> Actions):
+#   ROBLOX_API_KEY  API-Key mit Berechtigung "universe" -> "publish" (universe:publish) fuer dein Spiel
+#   PLACE_ID        Zahl aus der Place-URL im Creator Dashboard
+#   UNIVERSE_ID     optional: wird von der aktuellen API nicht gebraucht, nur fuer die Ausgabe
+name: Publish to Roblox
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Veroeffentlichen (an) oder nur als Version speichern (aus)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v6
+
+      - name: Werkzeuge installieren (Rokit)
+        uses: CompeyDev/setup-rokit@v0.2.1
+
+      - name: Erst nochmal testen
+        run: |
+          stylua --check src tests
+          selene src
+          lune run tests/run
+
+      - name: Spieldatei bauen
+        run: |
+          mkdir -p build
+          rojo build default.project.json -o build/BrainrotBlender.rbxl
+
+      - name: Zu Roblox hochladen
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+          PLACE_ID: ${{ secrets.PLACE_ID }}
+          UNIVERSE_ID: ${{ secrets.UNIVERSE_ID }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ROBLOX_API_KEY:-}" ]; then
+            echo "::error::Secret ROBLOX_API_KEY fehlt. Siehe README, Schritt 'Secrets eintragen'."
+            exit 1
+          fi
+          if ! [[ "${PLACE_ID:-}" =~ ^[0-9]+$ ]]; then
+            echo "::error::Secret PLACE_ID fehlt oder ist keine Zahl."
+            exit 1
+          fi
+          if [ "${PUBLISH}" = "true" ]; then PUBLISHED=true; else PUBLISHED=false; fi
+
+          echo "Lade Place ${PLACE_ID} hoch (published=${PUBLISHED}) ..."
+          HTTP_CODE=$(curl --silent --show-error --location --request PATCH \
+            "https://apis.roblox.com/assets/v1/assets/${PLACE_ID}" \
+            --header "x-api-key: ${ROBLOX_API_KEY}" \
+            --form-string "request={\"assetId\": ${PLACE_ID}, \"assetType\": \"Place\", \"published\": ${PUBLISHED}}" \
+            --form "fileContent=@build/BrainrotBlender.rbxl;type=application/octet-stream" \
+            --output response.json --write-out "%{http_code}")
+          echo "Antwort (HTTP ${HTTP_CODE}):"
+          cat response.json; echo
+          if [ "${HTTP_CODE}" -lt 200 ] || [ "${HTTP_CODE}" -ge 300 ]; then
+            echo "::error::Upload abgelehnt (HTTP ${HTTP_CODE}). 401/403: API-Key oder Berechtigung pruefen. 404: PLACE_ID pruefen."
+            exit 1
+          fi
+
+          OPERATION=$(jq -r '.path // empty' response.json)
+          if [ -z "${OPERATION}" ]; then
+            echo "::error::Keine Operation-ID in der Antwort."
+            exit 1
+          fi
+
+          # Roblox verarbeitet den Upload im Hintergrund: Status abfragen, bis "done" true ist.
+          for attempt in $(seq 1 40); do
+            sleep 5
+            curl --silent --show-error --location \
+              "https://apis.roblox.com/assets/v1/${OPERATION}" \
+              --header "x-api-key: ${ROBLOX_API_KEY}" \
+              --output operation.json || continue
+            if [ "$(jq -r '.done // false' operation.json)" = "true" ]; then
+              cat operation.json; echo
+              if jq -e '.error' operation.json > /dev/null; then
+                echo "::error::Roblox meldet einen Fehler: $(jq -r '.error.message // "unbekannt"' operation.json)"
+                exit 1
+              fi
+              REVISION=$(jq -r '.response.revisionId // "?"' operation.json)
+              echo "### Fertig! Version ${REVISION} ist hochgeladen (published=${PUBLISHED})." >> "$GITHUB_STEP_SUMMARY"
+              echo "Spiel-Link: https://www.roblox.com/games/${PLACE_ID}" >> "$GITHUB_STEP_SUMMARY"
+              echo "Fertig: Version ${REVISION}"
+              exit 0
+            fi
+            echo "Noch in Arbeit ... (${attempt}/40)"
+          done
+          echo "::error::Roblox hat nach 200 Sekunden nicht 'fertig' gemeldet. Bitte im Creator Dashboard nachsehen."
+          exit 1

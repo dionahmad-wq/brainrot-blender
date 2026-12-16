@@ -1,0 +1,34 @@
+--!strict
+-- Startpunkt des Servers. Reihenfolge ist wichtig: erst Remotes und Karte, dann Dienste.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Net = require(Shared.Net)
+
+Net.setupServer()
+
+local MapBuilder = require(script.Parent.World.MapBuilder)
+local Services = script.Parent.Services
+local PlayerDataService = require(Services.PlayerDataService)
+local BaseService = require(Services.BaseService)
+local ConveyorService = require(Services.ConveyorService)
+local Guard = require(Services.Guard)
+
+local bases = MapBuilder.build()
+BaseService.setBases(bases)
+
+PlayerDataService.start()
+BaseService.start()
+ConveyorService.start()
+
+-- Der Client meldet sich, sobald er bereit ist. Dann bekommt er alle Daten.
+Guard.connect("RequestSync", function(player: Player)
+	PlayerDataService.push(player)
+	ConveyorService.sync(player)
+	local baseIndex = BaseService.getBaseIndex(player)
+	if baseIndex then
+		Net.get("BaseAssigned"):FireClient(player, baseIndex)
+	end
+end)
+
+print("[BrainrotBlender] Server gestartet")

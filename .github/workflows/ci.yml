@@ -1,0 +1,42 @@
+# Laeuft bei jedem Push: Code pruefen, Logik testen, Spieldatei bauen.
+# Die fertige .rbxl liegt danach unter "Actions" -> Lauf -> "Artifacts".
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v6
+
+      - name: Werkzeuge installieren (Rokit)
+        uses: CompeyDev/setup-rokit@v0.2.1
+
+      - name: Formatierung pruefen (StyLua)
+        run: stylua --check src tests
+
+      - name: Code-Regeln pruefen (Selene)
+        run: selene src
+
+      - name: Spiellogik testen (Lune)
+        run: lune run tests/run
+
+      - name: Spieldatei bauen (Rojo)
+        run: |
+          mkdir -p build
+          rojo build default.project.json -o build/BrainrotBlender.rbxl
+
+      - name: Spieldatei hochladen (als Download)
+        uses: actions/upload-artifact@v7
+        with:
+          name: BrainrotBlender-place
+          path: build/BrainrotBlender.rbxl
+          retention-days: 14
