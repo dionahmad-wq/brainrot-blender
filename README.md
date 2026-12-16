@@ -17,7 +17,7 @@ GitHub baut die Spieldatei und lädt sie zu Roblox hoch.
 | b | Mixer und Wesen-Generator (66 Wesen) | ✅ fertig |
 | c | Klauen, Quietsche-Gurke, Schild, Speichern | ✅ fertig |
 | d | Menüs, Sammelbuch, Events, Sounds, Tutorial | ✅ fertig (Sounds = Platzhalter) |
-| e | Gamepässe, Feinschliff, Balancing | ⏳ |
+| e | Shop, Rebirth, Gamepässe, Feinschliff, Balancing | ✅ fertig |
 
 Offene Punkte, die du erledigen musst (z. B. Sound-IDs), stehen in [TODO.md](TODO.md).
 
@@ -85,6 +85,20 @@ Häufige Ursachen:
 
 ---
 
+## Gamepässe einrichten (optional)
+
+Das Spiel macht ohne Kauf voll Spaß. Gamepässe sind nur Extras mit festem Preis:
+**VIP-Look**, **+4 Stellplätze**, **2x Münzen**, **Radio**. Münzen kann man nie für Robux kaufen.
+
+1. Creator Dashboard → dein Spiel → **Monetization** → **Passes** → **Create a Pass**.
+   Name, Bild und Preis festlegen, dann **For Sale** einschalten.
+2. Die **Pass-ID** steht in der Adresszeile der Pass-Seite (eine lange Zahl).
+3. Auf github.com die Datei `src/shared/Config.luau` öffnen, auf den Stift tippen und bei
+   `Config.Gamepasses` die Zahl eintragen, z. B. `VIP = 123456789,`.
+4. Speichern (**Commit changes**), dann unter Actions **Publish to Roblox** starten.
+
+Ein Pass mit `0` wird im Shop einfach nicht angezeigt.
+
 ## Was passiert bei jedem Push?
 
 Die Action **CI** prüft automatisch:
@@ -113,7 +127,18 @@ tests/      Tests für die Spiellogik (laufen mit Lune, ohne Roblox)
 
 - **Zahlen ändern** (Preise, Chancen, Zeiten): `src/shared/Config.luau`
 - **Texte ändern** (Englisch und Deutsch): `src/shared/Lang.luau`
-- **Sounds eintragen**: `src/shared/Assets.luau` (siehe TODO.md)
+- **Sounds und Radio-Songs eintragen**: `src/shared/Assets.luau` (siehe TODO.md)
+- **Gamepass-IDs eintragen**: `src/shared/Config.luau` → `Config.Gamepasses`
+
+## So funktioniert das Spiel (Kurzfassung)
+
+1. Zutaten vom Laufband kaufen (Münzen).
+2. Zwei verschiedene Zutaten antippen, zum Mixer laufen, **MIXEN!**.
+3. Das Wesen zieht in deine Basis und verdient Münzen pro Sekunde (auch offline, max. 8 h, halber Wert).
+4. Fremde Wesen gedrückt halten = klauen und langsam heimtragen. Der Besitzer kann mit der
+   **Quietsche-Gurke** stoppen. Schutz: **Schild** (60 s) und Neulings-Schutz (erste 5 Minuten).
+5. Shop: mehr Stellplätze, **Rebirth** (alles neu, Sammelbuch bleibt, dauerhaft +50 % Münzen).
+6. Sammelbuch mit 66 Wesen und Belohnungen, tägliche Belohnung, alle 5 Minuten ein Event.
 
 Am iPad kannst du Dateien direkt auf github.com bearbeiten (Stift-Symbol). Nach dem
 Speichern läuft die Prüfung automatisch.

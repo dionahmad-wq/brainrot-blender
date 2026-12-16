@@ -31,6 +31,13 @@ So findest du freie Sounds am iPad:
       Place antippen → **Configure** / **Access** → Max. Spieler = 8.
       (Das Spiel hat genau 8 Basen. Ein 9. Spieler hätte keine Basis.)
 
-## Später (Etappe e)
-- [ ] Gamepässe im Creator Dashboard anlegen und IDs in die Config eintragen
-- [ ] Spiel-Icon und Thumbnails hochladen
+## Radio-Songs (Platzhalter)
+`Assets.Music` in `src/shared/Assets.luau` ist leer. Freie Musik findest du im Creator Store
+(create.roblox.com/store/audio, Filter „Music“). Eintrag z. B.:
+`{ name = "Chill Beat", id = "rbxassetid://123456789" },`
+
+## Vor dem Veröffentlichen für alle
+- [ ] Gamepässe anlegen und IDs in `Config.Gamepasses` eintragen (README, Abschnitt Gamepässe)
+- [ ] Spiel-Icon und Thumbnails hochladen (Ideen in MARKETING.md)
+- [ ] Fragebogen zur Altersfreigabe (Maturity & Compliance) im Creator Dashboard ausfüllen
+- [ ] Spiel auf **Public** stellen

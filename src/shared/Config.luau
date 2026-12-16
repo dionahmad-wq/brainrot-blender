@@ -217,6 +217,25 @@ Config.Leaderboard = {
 	Size = 10,
 }
 
+-- Shop: Stellplaetze mit Muenzen kaufen (Preis fuer den 1., 2., 3. ... gekauften Platz)
+Config.SlotPrices = { 500, 1500, 4500, 13500, 40500, 121500 }
+
+-- Rebirth: alles zuruecksetzen (Sammelbuch bleibt), dafuer dauerhaft +50 % Einnahmen
+Config.Rebirth = {
+	BaseCost = 250000,
+	CostGrowth = 4, -- jeder Rebirth kostet 4x so viel wie der vorige
+}
+
+-- Gamepaesse (feste Preise in Robux, im Creator Dashboard anlegen). 0 = noch nicht eingerichtet,
+-- dann wird der Pass im Shop nicht angezeigt. IDs hier eintragen (siehe README).
+-- Wichtig: Muenzen kann man NICHT fuer Robux kaufen, und nichts davon ist Zufall.
+Config.Gamepasses = {
+	VIP = 0, -- goldenes VIP-Schild und Glitzer (nur Optik)
+	ExtraSlots = 0, -- +4 Stellplaetze
+	DoubleCoins = 0, -- 2x Muenzen von Wesen
+	Radio = 0, -- eigene Musik im Spiel hoeren
+}
+
 Config.Remote = {
 	-- allgemeine Bremse gegen Spam: maximal so viele Anfragen pro Sekunde und Remote
 	MaxRequestsPerSecond = 8,

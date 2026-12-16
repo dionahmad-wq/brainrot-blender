@@ -29,6 +29,8 @@ Net.Names = {
 	"SetLanguage", -- C: (language: string)
 	"TutorialDone", -- C: ()
 	"BigMessage", -- S: (key: string, vars: table?) grosse Meldung nur fuer einen Spieler
+	"BuySlot", -- C: () Stellplatz mit Muenzen kaufen
+	"Rebirth", -- C: ()
 }
 
 local FOLDER_NAME = "Remotes"

@@ -15,4 +15,8 @@ Assets.Sounds = {
 	Event = "", -- Event startet
 } :: { [string]: string }
 
+-- Radio (Gamepass): Songs, die im Creator Store als frei nutzbar markiert sind.
+-- Format: { name = "Songname", id = "rbxassetid://DEINE_ZAHL" }. Leer = Radio zeigt "Noch keine Songs".
+Assets.Music = {} :: { { name: string, id: string } }
+
 return Assets

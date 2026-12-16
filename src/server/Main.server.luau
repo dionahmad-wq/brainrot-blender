@@ -19,6 +19,8 @@ local StealService = require(Services.StealService)
 local RewardService = require(Services.RewardService)
 local EventService = require(Services.EventService)
 local LeaderboardService = require(Services.LeaderboardService)
+local ShopService = require(Services.ShopService)
+local GamepassService = require(Services.GamepassService)
 local Guard = require(Services.Guard)
 
 local bases = MapBuilder.build()
@@ -34,6 +36,8 @@ ShieldService.start()
 RewardService.start()
 EventService.start()
 task.spawn(LeaderboardService.start)
+ShopService.start()
+GamepassService.start()
 
 -- Der Client meldet sich, sobald er bereit ist. Dann bekommt er alle Daten.
 Guard.connect("RequestSync", function(player: Player)

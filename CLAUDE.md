@@ -29,10 +29,19 @@ Mit ihm wird auf Deutsch, einfach und ohne Fachchinesisch gesprochen.
 - Wenige Parts, CastShadow aus bei Kleinkram, Effekte begrenzen (schwache Handys).
 - UI zuerst fuers Handy: grosse Buttons, dicke Schrift (FredokaOne), UIScale nach Bildschirmgroesse.
 
+## Aufbau (Server-Dienste)
+PlayerDataService (Laden/Speichern, Session-Lock), BaseService (8 Basen), ConveyorService (Laufband),
+CreatureService (Wesen, Einnahmen, Verkaufen, transfer), MixerService, StealService (Klauen, Quietsche-Gurke),
+ShieldService, RewardService (Taeglich, Sammelbuch, Offline, Sprache, Tutorial), EventService,
+LeaderboardService, ShopService (Plaetze, Rebirth), GamepassService.
+Reine, getestete Logik in shared: Config, Lang, Creatures, Rewards, Shop, SessionLock, ConveyorMath,
+BaseLayout, Format, RateLimiter, DataTemplate.
+
 ## Pruefen vor jedem Commit
 ```
 stylua src tests
 selene src
+luau-lsp analyze --definitions=globalTypes.d.luau --sourcemap=sourcemap.json src   (siehe ci.yml)
 lune run tests/run
 rojo build default.project.json -o build/BrainrotBlender.rbxl
 ```

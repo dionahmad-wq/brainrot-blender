@@ -6,6 +6,7 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared.Config)
+local Creatures = require(Shared.Creatures)
 local Format = require(Shared.Format)
 local IngredientArt = require(Shared.IngredientArt)
 
@@ -18,6 +19,7 @@ local Hud = {}
 local coinLabel: TextLabel
 local coinScale: UIScale
 local coinFrame: Frame
+local perSecondLabel: TextLabel
 local backpackList: ScrollingFrame
 local backpackTitle: TextLabel
 local displayedCoins = 0
@@ -74,6 +76,14 @@ local function buildCoins(gui: ScreenGui)
 		Size = UDim2.fromScale(1, 1),
 		TextColor3 = Theme.Colors.CoinDark,
 		Parent = icon,
+	})
+	perSecondLabel = Ui.label({
+		Text = "",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 1, 2),
+		Size = UDim2.fromOffset(150, 22),
+		TextColor3 = Theme.Colors.Good,
+		Parent = coinFrame,
 	})
 	coinLabel = Ui.label({
 		Text = "0",
@@ -225,6 +235,24 @@ function Hud.init(gui: ScreenGui)
 			end
 		elseif key == "ingredients" then
 			refreshBackpack()
+		end
+		if key == "creatures" or key == "rebirths" then
+			local total = 0
+			for _, record in ClientState.data.creatures or {} do
+				if record.slot then
+					total += Creatures.income(
+						record.kind,
+						record.rarity,
+						record.mutation,
+						ClientState.data.rebirths or 0
+					)
+				end
+			end
+			perSecondLabel.Text = if total > 0
+				then ClientState.text("hud.perSecond", {
+					amount = if total < 10 then string.format("%.1f", total) else Format.short(total),
+				})
+				else ""
 		end
 	end)
 	ClientState.LanguageChanged:Connect(refreshBackpack)

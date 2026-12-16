@@ -59,6 +59,10 @@ local function onSellTriggered(player: Player, model: Model)
 	if type(uid) ~= "string" or model:GetAttribute("OwnerUserId") ~= player.UserId then
 		return
 	end
+	-- Nicht verkaufen, waehrend es gerade geklaut wird
+	if model:GetAttribute("Carried") then
+		return
+	end
 	local data = PlayerDataService.get(player)
 	local record = data and data.creatures[uid]
 	if not data or not record then
@@ -231,6 +235,16 @@ function CreatureService.despawnAll(player: Player)
 			CreatureService.despawnModel(uid)
 		end
 	end
+end
+
+-- Wird gerade ein Wesen dieses Spielers getragen (geklaut)?
+function CreatureService.anyCarried(player: Player): boolean
+	for _, model in models do
+		if model:GetAttribute("OwnerUserId") == player.UserId and model:GetAttribute("Carried") then
+			return true
+		end
+	end
+	return false
 end
 
 -- Muenzen pro Sekunde aller Wesen eines Spielers
